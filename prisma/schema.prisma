@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// For production (Vercel etc.) change provider to "postgresql" and set a Postgres DATABASE_URL.
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Entry {
+  id        String   @id @default(cuid())
+  date      String   // YYYY-MM-DD
+  person    String
+  item      String
+  qty       Float
+  price     Float    // customer's price per item (private)
+  cash      Float    @default(0)
+  gpay      Float    @default(0)
+  xName     String   @default("")
+  xQty      Float    @default(0)
+  cost      Float    @default(0) // owner's cost per item (private)
+  xCost     Float    @default(0) // owner's cost of extra items (private)
+  ret       Float    @default(0) // returned qty
+  isPublic  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([date])
+  @@index([isPublic])
+}
